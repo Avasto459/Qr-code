@@ -1,0 +1,14 @@
+test_01_full_flow (__main__.SystemTest.test_01_full_flow) ... ok
+test_02_price_snapshot_and_availability (__main__.SystemTest.test_02_price_snapshot_and_availability) ... ok
+test_03_bad_input (__main__.SystemTest.test_03_bad_input) ... ok
+test_04_security (__main__.SystemTest.test_04_security) ... ok
+test_05_qr_and_tables (__main__.SystemTest.test_05_qr_and_tables) ... ok
+test_06_waiter_confirm_cancel (__main__.SystemTest.test_06_waiter_confirm_cancel) ... ok
+test_07_waiter_order_discount_refund_reports (__main__.SystemTest.test_07_waiter_order_discount_refund_reports) ... ok
+test_08_admin_crud (__main__.SystemTest.test_08_admin_crud) ... ok
+  load: 100 orders in 0.53s, p95=0.12s, max=0.16s; waiter 0.01s
+ok
+test_10_backup_restore_and_password (__main__.SystemTest.test_10_backup_restore_and_password) ... ok
+QR decoded OK
+mobile widths: [360, 360, 360, 360, 360]
+BROWSER TESTS OK

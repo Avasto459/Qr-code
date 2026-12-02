@@ -1,0 +1,11 @@
+{
+  "name": "dastarkhon-frontend",
+  "private": true,
+  "version": "1.1.0",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../static/app.js",
+    "dev": "esbuild src/main.jsx --bundle --jsx=automatic --define:process.env.NODE_ENV=\\\"development\\\" --outfile=../static/app.js --watch"
+  },
+  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" },
+  "devDependencies": { "esbuild": ">=0.24.0" }
+}
