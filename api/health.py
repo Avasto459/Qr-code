@@ -1,8 +1,10 @@
-from flask import Flask, jsonify
-
-app = Flask(__name__)
-
-
-@app.get("/")
-def health():
-    return jsonify(status="ok")
+def app(environ, start_response):
+    body = b'{"status":"ok"}'
+    start_response(
+        "200 OK",
+        [
+            ("Content-Type", "application/json"),
+            ("Content-Length", str(len(body))),
+        ],
+    )
+    return [body]
