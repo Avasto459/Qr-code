@@ -1,5 +1,5 @@
 """База: SQLite (WAL). Пул ҳамеша бо дирам (integer), вақт дар UTC."""
-import os, sqlite3, secrets, hashlib, hmac
+import os, sqlite3, secrets, hashlib, hmac, json
 from contextlib import contextmanager
 from datetime import datetime, timezone, timedelta
 
@@ -115,6 +115,13 @@ def audit(c, user_id, action, details=""):
 
 def init(demo_passwords=None):
     """Базаро месозад. Паролҳои аввала тасодуфӣ: дар data/passwords.txt."""
+    if demo_passwords is None:
+        raw = os.environ.get("DASTARKHON_DEMO_PASSWORDS")
+        if raw:
+            try:
+                demo_passwords = json.loads(raw)
+            except json.JSONDecodeError:
+                demo_passwords = None
     os.makedirs(UPLOADS, exist_ok=True)
     c = connect()
     c.execute("PRAGMA journal_mode=WAL")
@@ -122,6 +129,12 @@ def init(demo_passwords=None):
     c.close()
     with tx() as c:
         if c.execute("SELECT 1 FROM roles").fetchone():
+            if demo_passwords:
+                for login, pw in demo_passwords.items():
+                    c.execute(
+                        "UPDATE users SET password_hash=? WHERE login=?",
+                        (hash_password(pw), login),
+                    )
             from .seed import add_extra_products
             add_extra_products(c)
             return
