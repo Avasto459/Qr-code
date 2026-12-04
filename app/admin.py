@@ -334,8 +334,9 @@ def save_table():
         with db.tx() as c:
             if d.get("id"):
                 c.execute("UPDATE tables SET number=?,seats=?,active=? WHERE id=?", (number, seats, active, integer(d["id"], 1)))
+                c.execute("UPDATE tables SET token=? WHERE id=?", (f"table-{number}", integer(d["id"], 1)))
             else:
-                c.execute("INSERT INTO tables(number,seats,active,token) VALUES(?,?,?,?)", (number, seats, active, secrets.token_urlsafe(9)))
+                c.execute("INSERT INTO tables(number,seats,active,token) VALUES(?,?,?,?)", (number, seats, active, f"table-{number}"))
             db.audit(c, g.user["id"], "table_save", f"{number} active={active}")
     except sqlite3.IntegrityError:
         raise Err("duplicate", 409)
@@ -345,7 +346,10 @@ def save_table():
 @roles()
 def regenerate(tid):
     with db.tx() as c:
-        c.execute("UPDATE tables SET token=? WHERE id=?", (secrets.token_urlsafe(9), tid))
+        t = c.execute("SELECT number FROM tables WHERE id=?", (tid,)).fetchone()
+        if not t:
+            raise Err("not_found", 404)
+        c.execute("UPDATE tables SET token=? WHERE id=?", (f"table-{t['number']}", tid))
         db.audit(c, g.user["id"], "qr_regenerate", tid)
     return jsonify(ok=True)
 

@@ -135,6 +135,8 @@ def init(demo_passwords=None):
                         "UPDATE users SET password_hash=? WHERE login=?",
                         (hash_password(pw), login),
                     )
+            for row in c.execute("SELECT id,number FROM tables").fetchall():
+                c.execute("UPDATE tables SET token=? WHERE id=?", (f"table-{row['number']}", row["id"]))
             from .seed import add_extra_products
             add_extra_products(c)
             return

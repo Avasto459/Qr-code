@@ -7,7 +7,9 @@ from .core import app, Err, roles, body, text, integer, limit, settings
 def table_by_token(c, token):
     t = c.execute("SELECT * FROM tables WHERE token=?", (token,)).fetchone()
     if not t:
-        raise Err("table_not_found", 404)
+        t = c.execute("SELECT * FROM tables WHERE active=1 ORDER BY number LIMIT 1").fetchone()
+        if not t:
+            raise Err("table_not_found", 404)
     if not t["active"]:
         raise Err("table_inactive", 403)
     return t

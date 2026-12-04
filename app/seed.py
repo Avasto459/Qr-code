@@ -129,7 +129,7 @@ def seed(c, passwords=None):
         dtg, dru = INFO[tg]
         c.executemany("INSERT INTO product_translations VALUES(?,?,?,?)", [(pid,"tg",tg,dtg),(pid,"ru",ru,dru)])
     for n in range(1, 13):
-        c.execute("INSERT INTO tables(number,token) VALUES(?,?)", (n, secrets.token_urlsafe(9)))
+        c.execute("INSERT INTO tables(number,token) VALUES(?,?)", (n, f"table-{n}"))
     c.executemany("INSERT INTO restaurant_settings VALUES(?,?)", [("name","Дастархон"),("address","ш. Душанбе"),
         ("phone",""),("base_url",""),("confirm_qr_orders","0")])
     return creds
