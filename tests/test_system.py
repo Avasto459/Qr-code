@@ -114,6 +114,29 @@ class SystemTest(unittest.TestCase):
         hist = self.admin.get(f"/api/admin/orders/{o['number']}/history")[1]["history"]
         self.assertEqual([h["status"] for h in hist], ["new", "accepted", "preparing", "ready", "served", "completed"])
 
+    def test_01_reviews(self):
+        table = self.tables[1]
+        o = self.ok(order(table["token"], [{"product_id": self.p1["id"], "qty": 1}]), 201)
+        self.err(Client().post(f"/api/order/{o['public_id']}/review", {"rating": 5, "comment": "Аъло"}), 409, "review_not_ready")
+        self.cook(o["number"])
+        bill = self.bill(table["number"])["bill"]
+        self.ok(self.waiter.post(f"/api/bills/{bill['id']}/request"))
+        self.ok(self.cashier.post(f"/api/bills/{bill['id']}/pay", {
+            "received": bill["total"], "expected_total": bill["total"]
+        }))
+
+        status = self.ok(Client().get(f"/api/order/{o['public_id']}"))
+        self.assertTrue(status["can_review"])
+        self.err(Client().post(f"/api/order/{o['public_id']}/review", {"rating": 6}), 400, "bad_input")
+        self.ok(Client().post(f"/api/order/{o['public_id']}/review", {"rating": 5, "comment": "Аъло!"}), 201)
+        self.err(Client().post(f"/api/order/{o['public_id']}/review", {"rating": 4}), 409, "review_exists")
+        self.assertTrue(self.ok(Client().get(f"/api/order/{o['public_id']}"))["reviewed"])
+        menu = self.ok(Client().get(f"/api/menu/{table['token']}"))
+        self.assertEqual(menu["reviews"]["count"], 1)
+        self.assertEqual(menu["reviews"]["average"], 5)
+        self.assertEqual(menu["reviews"]["items"][0]["comment"], "Аъло!")
+        self.assertEqual(self.ok(self.admin.get("/api/admin/reviews"))["reviews"][0]["rating"], 5)
+
     def test_02_price_snapshot_and_availability(self):
         t = self.tables[1]
         o = self.ok(order(t["token"], [{"product_id": self.p2["id"], "qty": 1}]), 201)

@@ -2133,7 +2133,35 @@ body[data-page="admin"] .scroll{
   border-color:var(--line);
   background:var(--card);
 }
+body[data-page="menu"] .review-summary{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--card);
+  color:var(--mute);
+}
+body[data-page="menu"] .review-summary strong{
+  color:var(--brand);
+  font:700 28px Georgia,serif;
+}
+.review-list{display:grid;gap:8px;margin-top:10px}
+.review-card{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.review-card p{margin:6px 0;overflow-wrap:anywhere}
+.review-card small{color:var(--mute)}
+.review-stars{color:#b0801e;letter-spacing:2px;white-space:nowrap}
+.review-empty,.review-thanks{color:var(--mute)}
+.review-form{margin-top:16px}
+.review-form h2{margin-top:0}
+.review-form>button[type=submit]{margin-top:14px}
+.review-rating{display:flex;gap:6px}
+.review-rating button{padding:4px 8px;border:0;background:transparent;color:#c6c0b5;font-size:30px}
+.review-rating button.selected{color:#b0801e}
+.review-thanks{padding:12px 14px;border-radius:12px;background:#daf2e6;color:#205d42}
 @media(max-width:600px){
   body[data-page="admin"] .stats .stat{min-height:88px;padding:12px}
   body[data-page="admin"] .stats .stat b{font-size:clamp(20px,7vw,26px)}
+  .review-summary{align-items:flex-start;flex-direction:column;gap:2px!important}
 }

@@ -80,6 +80,15 @@ def admin_orders():
         staff = [dict(r) for r in c.execute("SELECT u.id,u.name,r.name role FROM users u JOIN roles r ON r.id=u.role_id ORDER BY u.name")]
     return jsonify(orders=rows, staff=staff)
 
+@app.get("/api/admin/reviews")
+@roles()
+def admin_reviews():
+    with db.read() as c:
+        rows = [dict(r) for r in c.execute("""SELECT r.rating,r.comment,r.created_at,o.id order_number,t.number table_number
+            FROM reviews r JOIN orders o ON o.id=r.order_id JOIN tables t ON t.id=o.table_id
+            ORDER BY r.id DESC LIMIT 300""")]
+    return jsonify(reviews=rows)
+
 @app.get("/api/admin/orders/<int:oid>/history")
 @roles()
 def order_history(oid):

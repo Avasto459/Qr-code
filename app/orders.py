@@ -27,7 +27,11 @@ def menu_data(c):
         ingredients.setdefault(r["product_id"], []).append(dict(r))
     for product in prods:
         product["ingredients"] = ingredients.get(product["id"], [])
-    return {"categories": cats, "products": prods}
+    summary = c.execute("SELECT COUNT(*) count,COALESCE(AVG(rating),0) average FROM reviews").fetchone()
+    reviews = [dict(r) for r in c.execute(
+        "SELECT rating,comment,created_at FROM reviews WHERE comment<>'' ORDER BY id DESC LIMIT 10")]
+    return {"categories": cats, "products": prods,
+            "reviews": {"count": summary["count"], "average": round(summary["average"], 1), "items": reviews}}
 
 @app.get("/api/info")
 def info():
@@ -117,6 +121,28 @@ def public_order(token):
     r = create_order(token, body())
     return jsonify(number=r["id"], public_id=r["public_id"], duplicate=r["duplicate"]), 200 if r["duplicate"] else 201
 
+@app.post("/api/order/<public_id>/review")
+def submit_review(public_id):
+    limit("review:" + public_id, 8, 3600)
+    d = body()
+    rating = integer(d.get("rating"), 1, 5)
+    comment = text(d.get("comment"), 500)
+    try:
+        with db.tx() as c:
+            order = c.execute("""SELECT o.id,o.bill_id,o.status,o.payment_status,b.status bill_status
+                FROM orders o JOIN bills b ON b.id=o.bill_id WHERE o.public_id=?""", (public_id,)).fetchone()
+            if not order:
+                raise Err("not_found", 404)
+            if order["status"] != "completed" or order["payment_status"] != "paid" or order["bill_status"] != "paid":
+                raise Err("review_not_ready", 409)
+            if c.execute("SELECT 1 FROM reviews WHERE bill_id=?", (order["bill_id"],)).fetchone():
+                raise Err("review_exists", 409)
+            c.execute("INSERT INTO reviews(bill_id,order_id,rating,comment,created_at) VALUES(?,?,?,?,?)",
+                      (order["bill_id"], order["id"], rating, comment, db.now()))
+    except sqlite3.IntegrityError:
+        raise Err("review_exists", 409)
+    return jsonify(ok=True), 201
+
 @app.get("/api/product/<int:pid>")
 def public_product(pid):
     """Отдельная страница товара: подробная информация о блюде/напитке."""
@@ -140,10 +166,16 @@ def public_product(pid):
 def public_status(public_id):
     with db.read() as c:
         o = c.execute("""SELECT o.id,o.status,o.payment_status,o.total,o.created_at,o.confirmed,t.number table_number,t.token
-            FROM orders o JOIN tables t ON t.id=o.table_id WHERE public_id=?""", (public_id,)).fetchone()
+            ,o.bill_id,b.status bill_status
+            FROM orders o JOIN tables t ON t.id=o.table_id JOIN bills b ON b.id=o.bill_id WHERE public_id=?""", (public_id,)).fetchone()
         if not o:
             raise Err("not_found", 404)
         d = dict(o)
+        d["reviewed"] = bool(c.execute("SELECT 1 FROM reviews WHERE bill_id=?", (o["bill_id"],)).fetchone())
+        d["can_review"] = (o["status"] == "completed" and o["payment_status"] == "paid"
+                           and o["bill_status"] == "paid" and not d["reviewed"])
+        del d["bill_id"]
+        del d["bill_status"]
         d["items"] = [{k: i[k] for k in ("name_tg", "name_ru", "price", "qty", "note")} for i in order_items(c, [o["id"]])[o["id"]]]
         return jsonify(d)
 

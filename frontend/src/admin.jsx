@@ -3,8 +3,8 @@ import { t, L, money, when, api, run, toast, errText, useLive, openModal, closeM
 import { Header, Btn, Badge, Stat, Table, formModal, askReason, applyColor } from './ui.jsx';
 import { ImagePicker } from './image.jsx';
 
-const SECTIONS = ['dashboard', 'orders', 'menu', 'tables', 'employees', 'reports', 'settings'];
-const ICONS = { dashboard: '📊', orders: '🧾', menu: '🍽️', tables: '🔳', employees: '👥', reports: '📈', settings: '⚙️' };
+const SECTIONS = ['dashboard', 'orders', 'menu', 'tables', 'employees', 'reports', 'reviews', 'settings'];
+const ICONS = { dashboard: '📊', orders: '🧾', menu: '🍽️', tables: '🔳', employees: '👥', reports: '📈', reviews: '⭐', settings: '⚙️' };
 const yes = (v) => (v ? '✓' : '—');
 const ADMIN_DISH_PHOTOS = {
   'Омлет с сыром': '/static/dishes/eggs.webp',
@@ -223,7 +223,18 @@ function Settings() {
   </>;
 }
 
-const VIEWS = { dashboard: Dashboard, orders: Orders, menu: MenuAdmin, tables: Tables, employees: Employees, reports: Reports, settings: Settings };
+function Reviews() {
+  const { data, error } = useLive('/api/admin/reviews');
+  if (error) return <p className="note">{errText(error)}</p>;
+  if (!data) return <Loading />;
+  return data.reviews.length
+    ? <Table head={[t('time'), t('review_order'), t('table'), t('reviews'), t('review_comment')]}
+      rows={data.reviews.map((review) => [when(review.created_at), review.order_number, review.table_number,
+        <span className="review-stars">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>, review.comment || '—'])} />
+    : <p className="note">{t('review_empty')}</p>;
+}
+
+const VIEWS = { dashboard: Dashboard, orders: Orders, menu: MenuAdmin, tables: Tables, employees: Employees, reports: Reports, reviews: Reviews, settings: Settings };
 const fromUrl = () => { const s = location.pathname.split('/')[2]; return s === 'categories' ? 'menu' : VIEWS[s] ? s : 'dashboard'; };
 
 export function Admin({ me, buttons }) {

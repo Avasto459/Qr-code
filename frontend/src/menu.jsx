@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { t, L, money, uid, api, store, fail, errText, useLive } from './lib.jsx';
+import { t, L, money, when, uid, api, store, fail, errText, useLive } from './lib.jsx';
 import { Header, Btn, Badge } from './ui.jsx';
 import { fly } from './fx.js';
 
@@ -202,6 +202,22 @@ export function Menu({ token, startInCart }) {
             </section>
           ))}
           {!sections.length && <p>{t('none')}</p>}
+          <section className="reviews-section">
+            <h2>{t('reviews')}</h2>
+            <div className="review-summary">
+              <strong>★ {data.reviews.average.toFixed(1)}</strong>
+              <span>{t('review_average')} · {data.reviews.count} {t('review_count')}</span>
+            </div>
+            {data.reviews.items.length
+              ? <div className="review-list">{data.reviews.items.map((review, index) => (
+                <article className="review-card" key={`${review.created_at}-${index}`}>
+                  <span className="review-stars" aria-label={`${review.rating} / 5`}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
+                  {review.comment && <p>{review.comment}</p>}
+                  <small>{when(review.created_at)}</small>
+                </article>
+              ))}</div>
+              : <p className="review-empty">{t('review_empty')}</p>}
+          </section>
           {orders.length > 0 && <><h2>{t('my_orders')}</h2><div className="row">{orders.map((o) => <a className="btn" key={o.id} href={'/order/' + o.id}>№{o.n}</a>)}</div></>}
         </>}
         {view === 'cart' && <>
@@ -235,11 +251,27 @@ export function Menu({ token, startInCart }) {
 }
 
 export function OrderStatus({ id }) {
-  const { data: o, error } = useLive('/api/order/' + id, 3000);
+  const { data: o, error, reload } = useLive('/api/order/' + id, 3000);
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState('');
+  const [sendingReview, setSendingReview] = useState(false);
   if (error) return <Dead error={error} />;
   if (!o) return <div className="loading" />;
   const steps = ['new', 'accepted', 'preparing', 'ready', 'served', 'completed'];
   const at = steps.indexOf(o.status);
+  const sendReview = async (event) => {
+    event.preventDefault();
+    if (sendingReview) return;
+    setSendingReview(true);
+    try {
+      await api(`/api/order/${id}/review`, { rating, comment });
+      await reload();
+    } catch (e) {
+      fail(e);
+    } finally {
+      setSendingReview(false);
+    }
+  };
   return (
     <>
       <Header title={`${t('order')} №${o.id}`} sub={`${t('table')} ${o.table_number}`} />
@@ -254,6 +286,16 @@ export function OrderStatus({ id }) {
         </div>
         <p>{t('pay_cash')}</p>
         <a className="btn" href={'/menu/' + o.token}>{t('more')}</a>
+        {o.can_review && <form className="card review-form" onSubmit={sendReview}>
+          <h2>{t('review_prompt')}</h2>
+          <div className="review-rating" role="group" aria-label={t('review_prompt')}>
+            {[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" className={value <= rating ? 'selected' : ''}
+              aria-label={`${value} / 5`} aria-pressed={rating === value} onClick={() => setRating(value)}>★</button>)}
+          </div>
+          <label>{t('review_comment')}<textarea maxLength={500} rows={3} value={comment} onChange={(e) => setComment(e.target.value)} /></label>
+          <button type="submit" className="primary" disabled={sendingReview}>{t('review_submit')}</button>
+        </form>}
+        {o.reviewed && <p className="review-thanks">{t('review_sent')}</p>}
       </main>
     </>
   );
