@@ -662,6 +662,92 @@ body[data-page="menu"] .info .pic{width:100%;height:auto;aspect-ratio:16/10;obje
 
 @media(max-width:600px){body[data-page="menu"] header .phone{display:none}}
 
+/* Mobile menu: search and categories as complete, easy-to-reach controls. */
+@media(max-width:760px){
+  body[data-page="menu"] main.narrow{
+    padding-bottom:224px;
+  }
+  body[data-page="menu"] .search-wrap{
+    height:52px;
+    position:relative;
+  }
+  body[data-page="menu"] .search{
+    height:52px;
+    padding-left:46px;
+    padding-right:46px;
+    border:1px solid #dfe8df;
+    border-radius:16px;
+    background:#fff;
+    box-shadow:0 8px 22px #183a260d;
+  }
+  body[data-page="menu"] .search-icon{
+    position:absolute;
+    left:16px;
+    top:14px;
+    z-index:2;
+  }
+  body[data-page="menu"] .clear-search{
+    position:absolute;
+    right:7px;
+    top:7px;
+    z-index:2;
+    width:38px;
+    min-height:38px;
+    height:38px;
+    padding:0;
+  }
+  body[data-page="menu"] .catbar{
+    position:fixed;
+    left:8px;
+    right:8px;
+    bottom:8px;
+    z-index:48;
+    min-height:118px;
+    max-height:118px;
+    margin:0;
+    padding:9px 8px 10px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border:1px solid #dde7df;
+    border-radius:22px;
+    background:#fffffff2;
+    -webkit-backdrop-filter:blur(18px);
+    backdrop-filter:blur(18px);
+    box-shadow:0 12px 34px #183a2633;
+  }
+  body[data-page="menu"]:has(.bar) .catbar{
+    bottom:82px;
+  }
+  body[data-page="menu"] .catbar button,
+  body[data-page="menu"] .catbar .cat,
+  body[data-page="menu"] .catbar .all{
+    width:72px;
+    min-width:72px;
+    min-height:96px;
+  }
+  body[data-page="menu"] .catbar .dot{
+    width:58px;
+    height:58px;
+    min-width:58px;
+  }
+  body[data-page="menu"] .bar{
+    z-index:49;
+  }
+  body[data-page="menu"] .dish .open.image-unavailable,
+  body[data-page="menu"] .dish .pic.noimg,
+  body[data-page="menu"] .product-gallery.image-unavailable{
+    background:linear-gradient(135deg,#eef4ef,#dde8df);
+  }
+  body[data-page="menu"] .dish .open.image-unavailable:after{
+    content:"🍽️";
+    display:grid;
+    place-items:center;
+    width:100%;
+    aspect-ratio:1.48/1;
+    font-size:44px;
+  }
+}
+
 
 /* ==== Dastarkhon V6: Premium Redesign, Scroll-Fix, Card Polish & Animations ==== */
 html {
@@ -1737,4 +1823,75 @@ body[data-page="cashier"] .grid .card:not([data-bill]) .row{margin-top:12px}
   .auth-portal .auth-brand,
   .auth-portal .role-heading,
   .auth-portal .role-grid .role-card{animation:none!important}
+}
+
+/* Uniform premium search and mobile workspace polish */
+body[data-page="menu"] .search-wrap{
+  max-width:720px;
+  margin:0 auto 16px;
+}
+body[data-page="menu"] .search{
+  height:58px;
+  font-size:16px;
+  border:1px solid #d7e2da;
+  border-radius:18px;
+  background:
+    linear-gradient(135deg,#ffffff,#f7faf7);
+  box-shadow:0 10px 28px #183a2612;
+}
+body[data-page="menu"] .search::placeholder{color:#8a9990}
+body[data-page="menu"] .search-icon{
+  width:22px;
+  height:22px;
+  stroke:#2b6b50;
+}
+
+body[data-page="admin"] .filters{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(150px,1fr));
+  gap:10px;
+  align-items:end;
+}
+body[data-page="admin"] .filters label{
+  margin:0;
+  min-width:0;
+}
+body[data-page="admin"] .filters input,
+body[data-page="admin"] .filters select{
+  height:46px;
+  border-radius:13px;
+  background:#f9fbf8;
+  border-color:#dde7df;
+}
+
+body[data-page="kitchen"] header,
+body[data-page="waiter"] header,
+body[data-page="cashier"] header,
+body[data-page="admin"] header{
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+body[data-page="kitchen"] .ticket,
+body[data-page="waiter"] .waiter-order-card,
+body[data-page="cashier"] .card{
+  border:1px solid #e1e9e2;
+  border-radius:18px;
+  box-shadow:0 10px 26px #183a260d;
+}
+
+@media(max-width:760px){
+  body[data-page="admin"] .filters{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body[data-page="admin"] .filters input,
+  body[data-page="admin"] .filters select{
+    min-width:0;
+  }
+  body[data-page="menu"] .search-wrap{margin:0 0 13px}
+  body[data-page="menu"] .search{height:52px;border-radius:15px}
+  body[data-page="kitchen"] header,
+  body[data-page="waiter"] header,
+  body[data-page="cashier"] header{
+    min-height:62px;
+  }
 }

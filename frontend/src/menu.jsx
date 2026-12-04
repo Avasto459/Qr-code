@@ -32,10 +32,15 @@ const dishPhotos = {
   'Пицца Пепперони': '/static/dishes/pepperoni-pizza.webp',
   'Чизбургер': '/static/dishes/cheeseburger.webp',
 };
-const imageFor = (p) => p?.image ? '/uploads/' + p.image : dishPhotos[p?.name_tg];
-const fallbackImage = (p) => dishPhotos[p?.name_tg] || '/static/dishes/plov.webp';
+const imageFor = (p) => dishPhotos[p?.name_tg] || (p?.image ? '/uploads/' + p.image : null);
+const fallbackImage = (p) => dishPhotos[p?.name_tg] || null;
 const imageError = (fallback) => (e) => {
   const img = e.currentTarget;
+  if (!fallback) {
+    img.style.display = 'none';
+    img.parentElement?.classList.add('image-unavailable');
+    return;
+  }
   if (img.dataset.fallback !== '1' && img.src !== new URL(fallback, location.href).href) {
     img.dataset.fallback = '1';
     img.src = fallback;
@@ -75,6 +80,7 @@ export function Menu({ token, startInCart }) {
   const icon = (id) => data.categories.find((c) => c.id === id)?.icon || '🍽️';
   const picture = (p) => {
     const src = imageFor(p) || fallbackImage(p);
+    if (!src) return <span className="pic noimg" role="img" aria-label={L(p, 'name')}>🍽️</span>;
     return <img className="pic" src={src} alt={L(p, 'name')} loading="lazy" onError={imageError(fallbackImage(p))} />;
   };
   const photoOf = (id) => {
