@@ -1,16 +1,19 @@
 """Flask app, сессия, нақшҳо, CSRF, маҳдудияти дархостҳо."""
-import hashlib, secrets, time, threading
+import hashlib, secrets, time, threading, os
 from collections import defaultdict, deque
 from datetime import datetime, timezone, timedelta
 from functools import wraps
 from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, g
+from itsdangerous import URLSafeSerializer, BadSignature
 from werkzeug.exceptions import HTTPException
 from . import db
 
 app = Flask(__name__, static_folder="../static", static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 COOKIE = "dk_session"
+SESSION_SECRET = os.environ.get("DASTARKHON_SESSION_SECRET", "dastarkhon-vercel-stable-session-secret")
+session_serializer = URLSafeSerializer(SESSION_SECRET, salt="dastarkhon-session")
 
 class Err(Exception):
     def __init__(self, code, status=400):
@@ -62,9 +65,24 @@ def current_user():
     token = request.cookies.get(COOKIE)
     if not token:
         return None
+    try:
+        payload = session_serializer.loads(token)
+    except BadSignature:
+        return None
+    if not isinstance(payload, dict) or payload.get("expires", "") <= db.now():
+        return None
     with db.read() as c:
-        return c.execute("""SELECT u.id,u.login,u.name,r.name role,s.csrf FROM sessions s JOIN users u ON u.id=s.user_id
-            JOIN roles r ON r.id=u.role_id WHERE s.token_hash=? AND s.expires>? AND u.active=1""", (th(token), db.now())).fetchone()
+        u = c.execute("""SELECT u.id,u.login,u.name,r.name role FROM users u
+            JOIN roles r ON r.id=u.role_id WHERE u.id=? AND u.active=1""", (payload.get("user_id"),)).fetchone()
+    if not u:
+        return None
+    return {
+        "id": u["id"],
+        "login": u["login"],
+        "name": u["name"],
+        "role": u["role"],
+        "csrf": payload["csrf"],
+    }
 
 def roles(*allowed):
     """Санҷиши ҳуқуқ дар сервер. admin ҳамеша иҷозат дорад."""
@@ -84,14 +102,14 @@ def roles(*allowed):
     return deco
 
 def start_session(u):
-    token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(24)
+    csrf = secrets.token_urlsafe(24)
     exp = (datetime.now(timezone.utc) + timedelta(hours=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
     with db.tx() as c:
         c.execute("DELETE FROM sessions WHERE expires<?", (db.now(),))
-        c.execute("INSERT INTO sessions VALUES(?,?,?,?)", (th(token), u["id"], csrf, exp))
         db.audit(c, u["id"], "login")
+    signed = session_serializer.dumps({"user_id": u["id"], "csrf": csrf, "expires": exp})
     r = jsonify(role=u["role"], name=u["name"], csrf=csrf)
-    r.set_cookie(COOKIE, token, httponly=True, samesite="Lax", secure=request.is_secure, max_age=14 * 3600)
+    r.set_cookie(COOKIE, signed, httponly=True, samesite="Lax", secure=request.is_secure, max_age=14 * 3600)
     return r
 
 def body():

@@ -1619,6 +1619,61 @@ body[data-page="cashier"] .grid .card:not([data-bill]) .row{margin-top:12px}
   header .header-instagram{width:36px;height:36px}
 }
 
+/* Мобилии панели администратор: сарлавҳаи якхела ва навигатсияи фишурда. */
+@media(max-width:760px){
+  body[data-page="admin"] header{
+    min-height:68px;
+    padding:9px 10px;
+    gap:6px;
+  }
+  body[data-page="admin"] header .logo,
+  body[data-page="admin"] header .header-phone,
+  body[data-page="admin"] header .header-instagram,
+  body[data-page="admin"] header .header-brand{
+    display:none;
+  }
+  body[data-page="admin"] header .header-copy{
+    flex:1 1 auto;
+  }
+  body[data-page="admin"] header .header-page-title{
+    font-size:18px;
+    line-height:1.1;
+  }
+  body[data-page="admin"] header .lang{
+    order:2;
+  }
+  body[data-page="admin"] header .btn.ghost,
+  body[data-page="admin"] header>button{
+    min-height:34px;
+    padding:5px 8px;
+    font-size:12px;
+  }
+  body[data-page="admin"] nav.tabs{
+    position:sticky;
+    top:68px;
+    z-index:9;
+    padding:7px 8px;
+    gap:5px;
+    border-bottom:1px solid #e3ebe5;
+  }
+  body[data-page="admin"] nav.tabs button{
+    min-height:38px;
+    flex:none;
+    padding:7px 9px;
+    font-size:12px;
+  }
+  body[data-page="admin"] main{
+    padding:12px 10px 34px;
+  }
+  body[data-page="admin"] .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  body[data-page="admin"] .stat{
+    min-height:92px;
+  }
+}
+
 /* Keep the sign-in identity clear of the food photography. */
 .auth-portal .art img{
   animation:authPhotoReveal .8s cubic-bezier(.2,.75,.25,1) both,authPhotoFloat 7s ease-in-out .8s infinite;

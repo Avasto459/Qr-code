@@ -219,7 +219,7 @@ export function Admin({ me, buttons }) {
   useEffect(() => { const f = () => setSection(fromUrl()); addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
   const View = VIEWS[section];
   return <>
-    <Header title="Дастархон" sub={`Администратор · ${me.name}`}>{buttons}</Header>
+    <Header title="Дастархон" sub={t('admin')}>{buttons}</Header>
     <nav className="tabs">{SECTIONS.map((s) => <Btn key={s} data-section={s} className={s === section ? 'on' : ''} onClick={() => { setSection(s); history.pushState(null, '', '/admin/' + s); }}><span aria-hidden="true">{ICONS[s]}</span> {t(s)}</Btn>)}</nav>
     <main><View /></main>
   </>;
