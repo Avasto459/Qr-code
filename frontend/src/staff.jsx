@@ -26,6 +26,7 @@ function useNotify(ids, message) {
   return fresh;
 }
 const STAFF_PHOTOS = {
+  'Омлет с сыром': '/static/dishes/eggs.webp',
   'Оши палав': '/static/dishes/plov.webp', 'Қурутоб': '/static/dishes/qurutob.webp',
   'Шӯрбо': '/static/dishes/shurpa.webp', 'Угро': '/static/dishes/ugro.webp',
   'Мантӯ': '/static/dishes/manti.webp', 'Кабоби гӯсфанд': '/static/dishes/lamb-kebab.webp',
@@ -36,12 +37,23 @@ const STAFF_PHOTOS = {
   'Чак-чак': '/static/dishes/chak-chak.webp', 'Яхмос': '/static/dishes/ice-cream.webp',
   'Компот': '/static/dishes/compot.webp', 'Чойи кабуд': '/static/dishes/green-tea.webp',
   'Чойи сиёҳ бо лимӯ': '/static/dishes/black-tea-lemon.webp',
+  'Лассанг': '/static/dishes/lassi.webp', 'Газированная вода': '/static/dishes/sparkling-water.webp',
   'Блинчики с медом': '/static/dishes/pancakes.webp',
+  'Чизкейк Нью-Йорк': '/static/dishes/cheesecake.webp',
   'Цезарь с курицей': '/static/dishes/caesar-salad.webp',
+  'Салат с лососем': '/static/dishes/salmon-salad.webp', 'Оливье': '/static/dishes/olivier.webp',
+  'Борщ': '/static/dishes/borscht.webp', 'Томатный суп-пюре': '/static/dishes/tomato-soup.webp',
+  'Хаш': '/static/dishes/khash.webp', 'Гуш-e feeling': '/static/dishes/beef-stew.webp',
   'Лагмон': '/static/dishes/lagman.webp',
+  'Люля-кебаб': '/static/dishes/lula-kebab.webp', 'Шашлык из лосося': '/static/dishes/salmon-kebab.webp',
   'Шашлык из говядины': '/static/dishes/beef-shashlik.webp',
   'Пицца Пепперони': '/static/dishes/pepperoni-pizza.webp',
-  'Чизбургер': '/static/dishes/cheeseburger.webp'
+  'Пицца с курицей': '/static/dishes/chicken-pizza.webp',
+  'Чизбургер': '/static/dishes/cheeseburger.webp',
+  'Куриный бургер': '/static/dishes/chicken-burger.webp',
+  'Лососёвый бургер': '/static/dishes/salmon-burger.webp',
+  'Тирамису': '/static/dishes/tiramisu.webp',
+  'Шоколадный фондан': '/static/dishes/chocolate-fondant.webp'
 };
 const itemPhoto = (i) => i.image ? '/uploads/' + i.image : STAFF_PHOTOS[i.name_tg];
 

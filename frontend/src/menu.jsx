@@ -26,15 +26,34 @@ const dishPhotos = {
   'Компот': '/static/dishes/compot.webp',
   'Чойи кабуд': '/static/dishes/green-tea.webp',
   'Чойи сиёҳ бо лимӯ': '/static/dishes/black-tea-lemon.webp',
+  'Лассанг': '/static/dishes/lassi.webp',
+  'Газированная вода': '/static/dishes/sparkling-water.webp',
   'Блинчики с медом': '/static/dishes/pancakes.webp',
+  'Чизкейк Нью-Йорк': '/static/dishes/cheesecake.webp',
   'Цезарь с курицей': '/static/dishes/caesar-salad.webp',
+  'Салат с лососем': '/static/dishes/salmon-salad.webp',
+  'Оливье': '/static/dishes/olivier.webp',
+  'Борщ': '/static/dishes/borscht.webp',
+  'Томатный суп-пюре': '/static/dishes/tomato-soup.webp',
+  'Хаш': '/static/dishes/khash.webp',
+  'Гуш-e feeling': '/static/dishes/beef-stew.webp',
   'Лагмон': '/static/dishes/lagman.webp',
+  'Люля-кебаб': '/static/dishes/lula-kebab.webp',
   'Шашлык из говядины': '/static/dishes/beef-shashlik.webp',
+  'Шашлык из лосося': '/static/dishes/salmon-kebab.webp',
   'Пицца Пепперони': '/static/dishes/pepperoni-pizza.webp',
+  'Пицца с курицей': '/static/dishes/chicken-pizza.webp',
   'Чизбургер': '/static/dishes/cheeseburger.webp',
+  'Куриный бургер': '/static/dishes/chicken-burger.webp',
+  'Лососёвый бургер': '/static/dishes/salmon-burger.webp',
+  'Тирамису': '/static/dishes/tiramisu.webp',
+  'Шоколадный фондан': '/static/dishes/chocolate-fondant.webp',
 };
 const imageFor = (p) => (p?.image ? '/uploads/' + p.image : null) || dishPhotos[p?.name_tg];
 const fallbackImage = (p) => dishPhotos[p?.name_tg] || null;
+const categoryProduct = (products, categoryId) => products.find(
+  (p) => p.category_id === categoryId && (imageFor(p) || fallbackImage(p))
+);
 const imageError = (fallback) => (e) => {
   const img = e.currentTarget;
   if (!fallback) {
@@ -159,19 +178,23 @@ export function Menu({ token, startInCart }) {
             </div>
             <div className="table-badge">{t('table')} {data.table ?? 1}</div>
           </div>
+          <nav className={'catbar' + (count ? ' has-cart' : '')} aria-label={t('category')}>
+            <Btn className={'all' + (cat === null ? ' on' : '')} onClick={() => setCat(null)}><span className="dot">🍽️</span>{t('all')}</Btn>
+            {data.categories.map((c) => {
+              const product = categoryProduct(data.products, c.id);
+              const src = product && (imageFor(product) || fallbackImage(product));
+              return <button type="button" key={c.id} className={'cat' + (c.id === cat ? ' on' : '')} aria-pressed={c.id === cat} onClick={() => { setCat(c.id); setFind(''); }}>
+                <span className="dot category-icon" aria-hidden="true">
+                  {src ? <img src={src} alt="" loading="lazy" onError={imageError(fallbackImage(product))} /> : c.icon || '🍽️'}
+                </span>{L(c, 'name')}
+              </button>;
+            })}
+          </nav>
           <div className="search-wrap">
             <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
             <input type="search" className="search" placeholder={t('search')} aria-label={t('search')} value={find} onChange={(e) => setFind(e.target.value)} />
             {find && <Btn className="clear-search" aria-label={t('clear_search')} onClick={() => setFind('')}>×</Btn>}
           </div>
-          <nav className={'catbar' + (count ? ' has-cart' : '')} aria-label={t('category')}>
-            <Btn className={'all' + (cat === null ? ' on' : '')} onClick={() => setCat(null)}><span className="dot">🍽️</span>{t('all')}</Btn>
-            {data.categories.map((c) => (
-              <button type="button" key={c.id} className={'cat' + (c.id === cat ? ' on' : '')} aria-pressed={c.id === cat} onClick={() => { setCat(c.id); setFind(''); }}>
-                <span className="dot category-icon" aria-hidden="true">{c.icon || '🍽️'}</span>{L(c, 'name')}
-              </button>
-            ))}
-          </nav>
           {sections.map(({ c, list }) => (
             <section key={c.id}>
               <h2>{L(c, 'name')}</h2>

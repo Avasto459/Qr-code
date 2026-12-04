@@ -1,0 +1,115 @@
+Drink photographs used by the QR menu
+
+black-tea-lemon.webp
+  Based on Lemon tea-01.jpg
+  Author: TheCulinaryGeek, nina-marta edycja
+  License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Lemon_tea-01.jpg
+
+green-tea.webp
+  Based on Green tea 3 appearances.jpg
+  Author: Alessandro Martini
+  License: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Green_tea_3_appearances.jpg
+
+compot.webp
+  Based on Peach kompot.JPG
+  Author: Biso
+  License: CC BY 3.0
+  Source: https://commons.wikimedia.org/wiki/File:Peach_kompot.JPG
+
+cheesecake.webp
+  Based on Baked New York Cheesecake, The Griffins Hotel, 2024 (01).jpg
+  Author: Bahnfrend
+  License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Baked_New_York_Cheesecake,_The_Griffins_Hotel,_2024_(01).jpg
+
+salmon-salad.webp
+  Based on Salmon nicoise salad - London, UK.jpg
+  Author: Daderot
+  License: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Salmon_nicoise_salad_-_London,_UK.jpg
+
+olivier.webp
+  Based on Russian Olivier salad.jpg
+  Author: AlMare
+  License: CC BY 2.5
+  Source: https://commons.wikimedia.org/wiki/File:Russian_Olivier_salad.jpg
+
+borscht.webp
+  Based on A bowl of Borscht soup, made from beets - 20130420-051-of-365 (8666575157).jpg
+  Author: Calgary Reviews from Calgary, Canada
+  License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:A_bowl_of_Borscht_soup,_made_from_beets_-_20130420-051-of-365_(8666575157).jpg
+
+tomato-soup.webp
+  Based on Tomato soup, Turkish style.jpg
+  Author: E4024
+  License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Tomato_soup,_Turkish_style.jpg
+
+khash.webp
+  Based on Kelle soup in Ankara.jpg
+  Author: E4024
+  License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Kelle_soup_in_Ankara.jpg
+
+beef-stew.webp
+  Based on Beef stew with potatoes and carrots - Massachusetts.jpg
+  Author: Daderot
+  License: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg
+
+lula-kebab.webp
+  Based on Azerbaijani lyulya kebab.jpg
+  Author: Rt788
+  License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Azerbaijani_lyulya_kebab.jpg
+
+salmon-kebab.webp
+  Based on Salmon kebabs.jpg
+  Author: rjp from London, UK
+  License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Salmon_kebabs.jpg
+
+chicken-pizza.webp
+  Based on Chicken Pizza 1.jpg
+  Author: Gaurav Dhwaj Khadka
+  License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Chicken_Pizza_1.jpg
+
+chicken-burger.webp
+  Based on Fried chicken burger.jpg
+  Author: Kurt Kaiser
+  License: CC0
+  Source: https://commons.wikimedia.org/wiki/File:Fried_chicken_burger_.jpg
+
+salmon-burger.webp
+  Based on Salmon burger.jpg
+  Author: Kyle Lam
+  License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Salmon_burger.jpg
+
+lassi.webp
+  Based on Lassi 1.jpg
+  Author: Gaurav Dhwaj Khadka
+  License: CC BY-SA 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Lassi_1.jpg
+
+sparkling-water.webp
+  Based on Sparkling Water with Mint in Glass Cup.jpg
+  Author: Tony Webster
+  License: CC BY 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Sparkling_Water_with_Mint_in_Glass_Cup.jpg
+
+tiramisu.webp
+  Based on Dolce Tiramisù monoporzione.jpg
+  Author: Anna.Massini
+  License: CC BY 4.0
+  Source: https://commons.wikimedia.org/wiki/File:Dolce_Tiramis%C3%B9_monoporzione.jpg
+
+chocolate-fondant.webp
+  Based on Chocolate Fondant.jpg
+  Author: FotoosVanRobin from Netherlands
+  License: CC BY-SA 2.0
+  Source: https://commons.wikimedia.org/wiki/File:Chocolate_Fondant.jpg
