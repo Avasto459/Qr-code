@@ -872,65 +872,59 @@ header .lang button.on {
   padding: 4px 14px !important;
 }
 
-/* Stylish Search Input */
-.search {
-  background: #ffffff !important;
-  border: 1.5px solid #d5e2db !important;
-  border-radius: 18px !important;
-  padding: 14px 20px !important;
-  font-size: 15px !important;
-  margin: 14px 0 6px !important;
+/* Menu search rules stay scoped so they cannot override login/admin fields. */
+body[data-page="menu"] .search {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  margin: 0;
+  padding: 0 48px;
+  border: 1px solid #d5e2db;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 16px;
   box-shadow: 0 8px 22px rgba(12, 53, 37, 0.06);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.search:focus {
+body[data-page="menu"] .search:focus {
   outline: none;
-  border-color: #16593e !important;
-  box-shadow: 0 12px 28px rgba(12, 53, 37, 0.14);
-  transform: translateY(-1px);
+  border-color: #16593e;
+  box-shadow: 0 0 0 3px #16593e20, 0 12px 28px rgba(12, 53, 37, 0.1);
 }
 
-/* Sticky Categories Bar — Fixed so titles never clip under Header */
-.catbar {
-  position: sticky !important;
-  top: 66px !important;
-  z-index: 25 !important;
-  background: rgba(248, 250, 249, 0.96) !important;
+/* Category layout is controlled by the menu-specific sticky/mobile rules. */
+body[data-page="menu"] .catbar {
+  z-index: 25;
+  background: rgba(248, 250, 249, 0.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid #e1ebe5;
-  margin: 8px -16px 14px !important;
-  padding: 10px 16px !important;
   box-shadow: 0 6px 18px rgba(12, 53, 37, 0.05);
 }
 
-.catbar button {
-  width: 86px !important;
-  padding: 8px 4px !important;
-  border-radius: 18px !important;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease !important;
+body[data-page="menu"] .catbar button {
+  border-radius: 18px;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.catbar button:hover {
+body[data-page="menu"] .catbar button:hover {
   transform: translateY(-2px);
-  background: #eaf4ef !important;
+  background: #eaf4ef;
 }
 
-.catbar .dot {
-  width: 60px !important;
-  height: 60px !important;
+body[data-page="menu"] .catbar .dot {
   box-shadow: 0 6px 16px rgba(12, 53, 37, 0.12);
   transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
-.catbar button.on {
-  color: #0c3525 !important;
-  font-weight: 700 !important;
+body[data-page="menu"] .catbar button.on {
+  color: #0c3525;
+  font-weight: 700;
 }
 
-.catbar button.on .dot {
+body[data-page="menu"] .catbar button.on .dot {
   transform: scale(1.07);
-  border-color: #16593e !important;
+  border-color: #16593e;
   box-shadow: 0 8px 20px rgba(22, 89, 62, 0.26);
 }
 
@@ -1893,5 +1887,144 @@ body[data-page="cashier"] .card{
   body[data-page="waiter"] header,
   body[data-page="cashier"] header{
     min-height:62px;
+  }
+}
+
+/* Final mobile-menu overrides: keep controls clear on iOS, Android and narrow screens. */
+body[data-page="menu"] .search-wrap{
+  position:relative;
+  width:100%;
+  max-width:720px;
+  margin:0 auto 14px;
+}
+body[data-page="menu"] .search-wrap .search{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  height:56px;
+  min-height:56px;
+  margin:0;
+  padding:0 50px;
+  appearance:none;
+  -webkit-appearance:none;
+}
+body[data-page="menu"] .search-wrap .search-icon{
+  top:50%;
+  left:16px;
+  transform:translateY(-50%);
+}
+body[data-page="menu"] .search-wrap .clear-search{
+  top:50%;
+  right:8px;
+  transform:translateY(-50%);
+}
+body[data-page="menu"] .catbar .category-icon{
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff,#edf4ee);
+  color:#174b37;
+  font-size:30px;
+  line-height:1;
+}
+body[data-page="menu"] .product-photo.noimg{
+  display:grid;
+  place-items:center;
+  color:#54705f;
+  font-size:clamp(54px,12vw,92px);
+  background:linear-gradient(135deg,#f3efe5,#e5eee6);
+}
+body[data-page="menu"] .product-gallery.image-unavailable::after{
+  content:"🍽️";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-size:clamp(54px,12vw,92px);
+  color:#54705f;
+}
+@media(max-width:760px){
+  body[data-page="menu"] main.narrow{
+    padding-bottom:220px;
+  }
+  body[data-page="menu"] .catbar{
+    position:fixed !important;
+    top:auto !important;
+    right:8px;
+    bottom:calc(8px + env(safe-area-inset-bottom)) !important;
+    left:8px;
+    z-index:48;
+    display:flex;
+    width:auto;
+    height:104px;
+    min-height:104px;
+    max-height:104px;
+    margin:0 !important;
+    padding:7px 8px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    border:1px solid #dce7de;
+    border-radius:20px;
+    background:rgba(255,255,255,.97);
+    box-shadow:0 10px 28px rgba(15,48,31,.2);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+  }
+  body[data-page="menu"] .catbar.has-cart{
+    bottom:calc(82px + env(safe-area-inset-bottom)) !important;
+  }
+  body[data-page="menu"] .catbar button{
+    flex:0 0 70px;
+    width:70px;
+    min-width:70px;
+    min-height:88px;
+    padding:4px 3px;
+    scroll-snap-align:start;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    font-size:11px;
+    line-height:1.15;
+  }
+  body[data-page="menu"] .catbar .dot{
+    width:52px;
+    height:52px;
+    min-width:52px;
+    flex:none;
+    margin-bottom:3px;
+    border-radius:16px;
+  }
+  body[data-page="menu"] .search-wrap .search{
+    height:52px;
+    min-height:52px;
+    padding-inline:46px;
+    border-radius:15px;
+    font-size:16px;
+  }
+}
+@media(max-width:360px){
+  body[data-page="menu"] main.narrow{
+    padding-right:9px;
+    padding-left:9px;
+  }
+  body[data-page="menu"] .catbar{
+    right:5px;
+    left:5px;
+    height:96px;
+    min-height:96px;
+    max-height:96px;
+    padding:5px;
+  }
+  body[data-page="menu"] .catbar button{
+    flex-basis:64px;
+    width:64px;
+    min-width:64px;
+    font-size:10px;
+  }
+  body[data-page="menu"] .catbar .dot{
+    width:46px;
+    height:46px;
+    min-width:46px;
   }
 }

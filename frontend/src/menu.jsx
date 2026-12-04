@@ -6,6 +6,7 @@ import { fly } from './fx.js';
 const parse = (s, d) => { try { return JSON.parse(s) || d; } catch { return d; } };
 const Dead = ({ error }) => <><Header title="Дастархон" /><main className="narrow"><p className="note">{errText(error)}</p></main></>;
 const dishPhotos = {
+  'Омлет с сыром': '/static/dishes/eggs.webp',
   'Оши палав': '/static/dishes/plov.webp',
   'Қурутоб': '/static/dishes/qurutob.webp',
   'Шӯрбо': '/static/dishes/shurpa.webp',
@@ -22,6 +23,9 @@ const dishPhotos = {
   'Ширбиринҷ': '/static/dishes/rice-pudding.webp',
   'Чак-чак': '/static/dishes/chak-chak.webp',
   'Яхмос': '/static/dishes/ice-cream.webp',
+  'Компот': '/static/dishes/compot.webp',
+  'Чойи кабуд': '/static/dishes/green-tea.webp',
+  'Чойи сиёҳ бо лимӯ': '/static/dishes/black-tea-lemon.webp',
   'Блинчики с медом': '/static/dishes/pancakes.webp',
   'Цезарь с курицей': '/static/dishes/caesar-salad.webp',
   'Лагмон': '/static/dishes/lagman.webp',
@@ -29,7 +33,7 @@ const dishPhotos = {
   'Пицца Пепперони': '/static/dishes/pepperoni-pizza.webp',
   'Чизбургер': '/static/dishes/cheeseburger.webp',
 };
-const imageFor = (p) => dishPhotos[p?.name_tg] || (p?.image ? '/uploads/' + p.image : null);
+const imageFor = (p) => (p?.image ? '/uploads/' + p.image : null) || dishPhotos[p?.name_tg];
 const fallbackImage = (p) => dishPhotos[p?.name_tg] || null;
 const imageError = (fallback) => (e) => {
   const img = e.currentTarget;
@@ -79,10 +83,6 @@ export function Menu({ token, startInCart }) {
     const src = imageFor(p) || fallbackImage(p);
     if (!src) return <span className="pic noimg" role="img" aria-label={L(p, 'name')}>🍽️</span>;
     return <img className="pic" src={src} alt={L(p, 'name')} loading="lazy" onError={imageError(fallbackImage(p))} />;
-  };
-  const photoOf = (id) => {
-    const p = data.products.find((x) => x.category_id === id && imageFor(x));
-    return p ? imageFor(p) : null;
   };
   const heroProduct = data.products.find((p) => p.name_tg === 'Оши палав') || data.products[0];
   const hero = dishPhotos[heroProduct?.name_tg] || imageFor(heroProduct) || '/static/dishes/plov.webp';
@@ -164,11 +164,11 @@ export function Menu({ token, startInCart }) {
             <input type="search" className="search" placeholder={t('search')} aria-label={t('search')} value={find} onChange={(e) => setFind(e.target.value)} />
             {find && <Btn className="clear-search" aria-label={t('clear_search')} onClick={() => setFind('')}>×</Btn>}
           </div>
-          <nav className="catbar">
+          <nav className={'catbar' + (count ? ' has-cart' : '')} aria-label={t('category')}>
             <Btn className={'all' + (cat === null ? ' on' : '')} onClick={() => setCat(null)}><span className="dot">🍽️</span>{t('all')}</Btn>
             {data.categories.map((c) => (
-              <button type="button" key={c.id} className={'cat' + (c.id === cat ? ' on' : '')} onClick={() => { setCat(c.id); setFind(''); }}>
-                {photoOf(c.id) ? <img className="dot" src={photoOf(c.id)} alt="" loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/static/dishes/plov.webp'; }} /> : <span className="dot">{c.icon}</span>}{L(c, 'name')}
+              <button type="button" key={c.id} className={'cat' + (c.id === cat ? ' on' : '')} aria-pressed={c.id === cat} onClick={() => { setCat(c.id); setFind(''); }}>
+                <span className="dot category-icon" aria-hidden="true">{c.icon || '🍽️'}</span>{L(c, 'name')}
               </button>
             ))}
           </nav>
@@ -273,7 +273,9 @@ export function ProductPage({ token, pid }) {
         <div className="product-page">
           <Btn onClick={() => { location.href = '/menu/' + token; }} className="back-btn">← {t('back')}</Btn>
           <div className="product-gallery">
-            <img className="product-photo" src={imageUrl} alt={L(p, 'name')} onError={imageError(fallbackImage(p))} />
+            {imageUrl
+              ? <img className="product-photo" src={imageUrl} alt={L(p, 'name')} onError={imageError(fallbackImage(p))} />
+              : <div className="product-photo noimg" role="img" aria-label={L(p, 'name')}>🍽️</div>}
             {p.weight && <span className="product-weight">{p.weight}</span>}
           </div>
           <div className="product-info">
