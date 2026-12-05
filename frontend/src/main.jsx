@@ -82,7 +82,12 @@ function Protected({ page }) {
   if (me === undefined) return <div className="loading" />;
   if (me === null) return <Login wanted={wanted} />;
   const buttons = <>
-    <Btn onClick={() => formModal(t('my_password'), [['old_password', 'password'], ['new_password', 'password']], {}, (v) => api('/api/password', { old: v.old_password, new: v.new_password }))}>{t('my_password')}</Btn>
+    <Btn className="header-account-action" onClick={() => formModal(t('change_password'), [
+      ['old_password', 'password'], ['new_password', 'password'], ['confirm_new_password', 'password'],
+    ], {}, (v) => {
+      if (v.new_password !== v.confirm_new_password) throw { code: 'password_mismatch' };
+      return api('/api/password', { old: v.old_password, new: v.new_password });
+    })}>{t('change_password')}</Btn>
     <Btn onClick={() => run(async () => { await api('/api/logout', {}); location.href = '/'; })}>{t('logout')}</Btn>
   </>;
   document.body.dataset.role = page;

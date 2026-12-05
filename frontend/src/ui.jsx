@@ -98,7 +98,8 @@ function Form({ fields, values, submit, after }) {
           <label key={k}>{t(k)}
             {type === 'select' ? <select {...p}>{opts.map(([o, n]) => <option key={o} value={o}>{n}</option>)}</select>
               : type === 'area' ? <textarea rows="2" {...p} />
-                : <input type={type} {...(type === 'number' ? { step: 'any', min: 0 } : {})} {...p} />}
+                : <input type={type} {...(type === 'number' ? { step: 'any', min: 0 } : {})}
+                  {...(type === 'password' ? { autoComplete: k === 'old_password' ? 'current-password' : 'new-password' } : {})} {...p} />}
           </label>
         );
       })}

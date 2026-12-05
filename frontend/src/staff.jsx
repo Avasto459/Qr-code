@@ -250,9 +250,18 @@ function Cashier({ data, reload, me }) {
   const [receipt, setReceipt] = useState(null);
   const print = (b) => { flushSync(() => setReceipt(b)); window.print(); };
   return (
-    <main>
+    <main className="cashier-workspace">
+      <section className="cashier-hero">
+        <span className="cashier-hero-icon" aria-hidden="true">✦</span>
+        <div><span className="cashier-eyebrow">{t('cashier_workspace')}</span><h1>{t('cashier_welcome')}</h1><p>{t('cashier_subtitle')}</p></div>
+        <div className="cashier-hero-count"><b>{data.open.length}</b><span>{t('open_bills')}</span></div>
+      </section>
       <h2>{t('open_bills')}</h2>
-      {!data.open.length && <p>{t('none')}</p>}
+      {!data.open.length && <div className="cashier-empty-state">
+        <span className="cashier-empty-icon" aria-hidden="true">✓</span>
+        <div><h3>{t('cashier_no_open_title')}</h3><p>{t('cashier_no_open')}</p></div>
+        <span className="cashier-empty-count">0</span>
+      </div>}
       <div className="grid">{data.open.map((b) => {
         const v = somoni(typed[b.id] ?? '');
         return (
@@ -275,6 +284,10 @@ function Cashier({ data, reload, me }) {
         );
       })}</div>
       <h2>{t('paid_bills')}</h2>
+      {!data.paid.length && <div className="cashier-empty-state paid-empty">
+        <span className="cashier-empty-icon" aria-hidden="true">↗</span>
+        <div><h3>{t('cashier_no_paid_title')}</h3><p>{t('cashier_no_paid')}</p></div>
+      </div>}
       <div className="grid">{data.paid.map((b) => (
         <div className="card" key={b.id}>
           <div className="row between"><h3>{t('table')} {b.table_number} · {money(b.payment.amount)}</h3><Badge s={b.payment.status === 'refunded' ? 'refunded' : 'paid'} /></div>
@@ -298,7 +311,7 @@ export function Staff({ page, me, buttons }) {
   const View = views[page];
   return (
     <>
-      <Header title="Дастархон" sub={`${t(page)} · ${me.name}`}>
+      <Header title="Дастархон" sub={t(page)}>
         {page !== 'cashier' && <Btn onClick={() => { audio = audio || new AudioContext(); audio.resume(); beep(); setSound(true); }}>{sound ? '🔔 ' : '🔕 '}{t('sound')}</Btn>}
         {me.role === 'admin' && <a className="btn ghost" href="/admin">{t('admin')}</a>}
         {buttons}
