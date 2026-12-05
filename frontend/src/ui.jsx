@@ -82,6 +82,7 @@ export function Table({ head, rows }) {
 // fields: [калид, навъ, интихобҳо]
 function Form({ fields, values, submit, after }) {
   const [v, setV] = useState(() => Object.fromEntries(fields.map(([k, type, opts]) => [k, type === 'check' ? !!(values[k] ?? true) : values[k] ?? (type === 'select' ? opts[0][0] : '')])));
+  const [visiblePasswords, setVisiblePasswords] = useState({});
   const [busy, setBusy] = useState(false);
   const send = async (e) => {
     e.preventDefault(); setBusy(true);
@@ -98,8 +99,20 @@ function Form({ fields, values, submit, after }) {
           <label key={k}>{t(k)}
             {type === 'select' ? <select {...p}>{opts.map(([o, n]) => <option key={o} value={o}>{n}</option>)}</select>
               : type === 'area' ? <textarea rows="2" {...p} />
-                : <input type={type} {...(type === 'number' ? { step: 'any', min: 0 } : {})}
-                  {...(type === 'password' ? { autoComplete: k === 'old_password' ? 'current-password' : 'new-password' } : {})} {...p} />}
+                : type === 'password' ? <span className="modal-password-wrap">
+                  <input type={visiblePasswords[k] ? 'text' : 'password'}
+                    autoComplete={k === 'old_password' ? 'current-password' : 'new-password'} {...p} />
+                  <button type="button" className="password-visibility" aria-label={t(visiblePasswords[k] ? 'hide_password' : 'show_password')}
+                    aria-pressed={!!visiblePasswords[k]} title={t(visiblePasswords[k] ? 'hide_password' : 'show_password')}
+                    onClick={() => setVisiblePasswords((current) => ({ ...current, [k]: !current[k] }))}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      {visiblePasswords[k]
+                        ? <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /><path d="m4 4 16 16" /></>
+                        : <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>}
+                    </svg>
+                  </button>
+                </span>
+                  : <input type={type} {...(type === 'number' ? { step: 'any', min: 0 } : {})} {...p} />}
           </label>
         );
       })}
